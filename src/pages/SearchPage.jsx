@@ -71,8 +71,7 @@ export default function SearchPage({ searchQuery = "", onAddSongToPlaylist }) {
           {termoAtivo ? `Resultados para "${termoAtivo}"` : "Explorar músicas"}
         </h1>
         <p className="text-xs text-spotify-subtext mt-1">
-          Catálogo direto da Deezer • Clique para ouvir ou adicione às suas
-          playlists
+          Busque suas musicas favoritas e Clique para ouvir
         </p>
       </div>
 
