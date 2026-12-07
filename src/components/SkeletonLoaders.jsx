@@ -53,7 +53,6 @@ export function PlaylistDetailsSkeleton() {
         <div className="w-12 h-12 rounded-full bg-zinc-700/70 shrink-0" />
       </div>
 
-      {/* Linhas de Músicas */}
       <SongListSkeleton count={5} />
     </div>
   );
