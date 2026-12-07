@@ -1,0 +1,20 @@
+.playBtn {
+  background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+  color: #000000;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(29, 185, 84, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.playBtn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 26px rgba(30, 215, 96, 0.55);
+  filter: brightness(1.06);
+}
+
+.playBtn:active {
+  transform: scale(0.96);
+}
