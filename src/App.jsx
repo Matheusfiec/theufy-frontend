@@ -15,6 +15,7 @@ import PlaylistDetailsPage from "./pages/PlaylistDetailsPage";
 import ProfilePage from "./pages/ProfilePage";
 import api from "./services/api";
 import NowPlayingSidebar from "./components/NowPlayingSidebar";
+import TelaCheia from "./components/TelaCheia";
 
 function MainLayout() {
   const [playlists, setPlaylists] = useState([]);
@@ -136,6 +137,7 @@ function MainLayout() {
       </div>
 
       <PlayerBar />
+      <TelaCheia />
 
       <CreatePlaylistModal
         isOpen={isModalOpen}

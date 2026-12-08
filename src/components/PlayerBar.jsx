@@ -1,4 +1,11 @@
-import { SkipBack, SkipForward, Volume2, VolumeX, Music } from "lucide-react";
+import {
+  SkipBack,
+  SkipForward,
+  Volume2,
+  VolumeX,
+  Music,
+  Maximize2,
+} from "lucide-react";
 import { usePlayer } from "../contexts/PlayerContext";
 import { formatDuration } from "../utils/formatters";
 import PlayButton from "./PlayButton";
@@ -11,6 +18,7 @@ export default function PlayerBar() {
     duration,
     volume,
     setVolume,
+    setIsFullscreen,
     togglePlayPause,
     playNext,
     playPrev,
@@ -96,7 +104,7 @@ export default function PlayerBar() {
         </div>
       </div>
 
-      <div className="hidden md:flex items-center justify-end gap-2 w-1/3">
+      <div className="hidden md:flex items-center justify-end gap-3 w-1/3">
         <button
           type="button"
           onClick={() => setVolume(volume > 0 ? 0 : 0.8)}
@@ -113,6 +121,15 @@ export default function PlayerBar() {
           onChange={(e) => setVolume(Number(e.target.value))}
           className="w-24 h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-spotify-green"
         />
+        <button
+          type="button"
+          onClick={() => setIsFullscreen(true)}
+          disabled={!currentSong}
+          title="Abrir em tela cheia"
+          className="text-spotify-subtext hover:text-white disabled:opacity-30 transition"
+        >
+          <Maximize2 size={18} />
+        </button>
       </div>
     </footer>
   );

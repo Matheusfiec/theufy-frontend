@@ -15,6 +15,7 @@ export function PlayerProvider({ children }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(0.8);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const audioRef = useRef(null);
 
@@ -116,6 +117,8 @@ export function PlayerProvider({ children }) {
         duration,
         volume,
         setVolume,
+        isFullscreen,
+        setIsFullscreen,
         playSong,
         togglePlayPause,
         playNext,
