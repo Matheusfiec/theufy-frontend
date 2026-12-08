@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { ChevronDown, Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import { usePlayer } from "../contexts/PlayerContext";
+import fundoFullscreen from "../assets/telafundo-fullscreen.jfif";
 
 const FALLBACK_COVER = "https://picsum.photos/seed/theufy-cover/600/600";
 
@@ -45,8 +46,18 @@ export default function FullscreenPlayer() {
     currentSong.album?.capa_url || currentSong.capa_url || FALLBACK_COVER;
 
   return (
-    <div className="fixed inset-0 z-50 bg-gradient-to-b from-zinc-900 via-zinc-950 to-black text-white flex flex-col justify-between p-6 md:p-10">
-      <div className="flex items-center justify-between">
+    <div className="fixed inset-0 z-50 bg-black text-white flex flex-col justify-between p-6 md:p-10 overflow-hidden">
+      <img
+        src={fundoFullscreen}
+        alt=""
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-0 h-full w-full object-cover z-0 transition-transform duration-1000 ease-in-out ${
+          isPlaying ? "scale-110 opacity-85" : "scale-100 opacity-65"
+        }`}
+      />
+      <div className="pointer-events-none fixed inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/75 z-0" />
+
+      <div className="relative z-10 flex items-center justify-between">
         <span className="text-xs uppercase tracking-widest text-spotify-subtext">
           Reproduzindo agora • THEUfy
         </span>
@@ -60,7 +71,7 @@ export default function FullscreenPlayer() {
         </button>
       </div>
 
-      <div className="max-w-xl w-full mx-auto flex flex-col items-center text-center gap-6 my-auto">
+      <div className="relative z-10 max-w-xl w-full mx-auto flex flex-col items-center text-center gap-6 my-auto">
         <img
           src={capaSrc}
           alt={currentSong.nome}
@@ -125,7 +136,7 @@ export default function FullscreenPlayer() {
         </div>
       </div>
 
-      <div className="h-4" />
+      <div className="relative z-10 h-4" />
     </div>
   );
 }
