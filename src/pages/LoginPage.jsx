@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Mail, Lock, User } from "lucide-react";
 import { toast } from "sonner";
 import api from "../services/api";
+import fundoTheufy from "../assets/fundo-theufy (1).jfif";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -38,7 +39,7 @@ export default function LoginPage() {
     } catch (err) {
       const msg =
         err.response?.data?.mensagem ||
-        "Falha na autenticação. Verifique suas credenciais ou se o servidor está online.";
+        "Falha na autenticação. Verifique as credenciais ou se o servidor está online.";
       toast.error(msg);
     } finally {
       setLoading(false);
@@ -46,8 +47,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-900 via-spotify-black to-black flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-spotify-black border border-white/10 rounded-2xl p-8 shadow-2xl">
+    <div
+      className="min-h-screen w-full relative flex items-center justify-center p-4 bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${fundoTheufy})` }}
+    >
+      <div className="absolute inset-0 bg-black/65 backdrop-blur-[2px]" />
+
+      <div className="relative z-10 w-full max-w-md bg-spotify-black/90 border border-white/10 rounded-2xl p-8 shadow-2xl">
         <div className="flex flex-col items-center mb-8">
           <div className="w-14 h-14 rounded-full bg-spotify-green/15 flex items-center justify-center mb-3">
             <svg
@@ -82,7 +88,7 @@ export default function LoginPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Seu nome"
+                  placeholder="O seu nome"
                   className="w-full bg-spotify-dark border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-spotify-green"
                 />
               </div>
