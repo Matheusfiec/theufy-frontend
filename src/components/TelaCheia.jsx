@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { ChevronDown, Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import { usePlayer } from "../contexts/PlayerContext";
-import fundoFullscreen from "../assets/telafundo2.jfif";
+import fundoFullscreen from "../assets/telafundo3.jfif";
 
 const FALLBACK_COVER = "https://picsum.photos/seed/theufy-cover/600/600";
 
