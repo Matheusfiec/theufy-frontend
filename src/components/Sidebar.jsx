@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { Home, Library, PlusCircle, PlusSquare } from "lucide-react";
+import { Home, Library, PlusCircle } from "lucide-react";
 
 export default function Sidebar({ playlists = [], onOpenCreatePlaylist }) {
   const navClass = ({ isActive }) =>
@@ -26,11 +26,6 @@ export default function Sidebar({ playlists = [], onOpenCreatePlaylist }) {
         <NavLink to="/" className={navClass}>
           <Home size={20} />
           <span>Início</span>
-        </NavLink>
-
-        <NavLink to="/criar" className={navClass}>
-          <PlusSquare size={20} />
-          <span>Cadastrar Artista / Álbum</span>
         </NavLink>
       </div>
 

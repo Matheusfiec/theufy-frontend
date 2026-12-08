@@ -14,7 +14,6 @@ import AlbumDetailsPage from "./pages/AlbumDetailsPage";
 import PlaylistDetailsPage from "./pages/PlaylistDetailsPage";
 import ProfilePage from "./pages/ProfilePage";
 import api from "./services/api";
-import CriarConteudo from "./pages/CriarConteudo";
 import NowPlayingSidebar from "./components/NowPlayingSidebar";
 
 function MainLayout() {
@@ -125,7 +124,6 @@ function MainLayout() {
               }
             />
             <Route path="/perfil" element={<ProfilePage />} />
-            <Route path="/criar" element={<CriarConteudo />} />
           </Routes>
         </main>
 
