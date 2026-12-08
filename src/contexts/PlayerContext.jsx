@@ -8,6 +8,12 @@ const STORAGE_BASE_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:8000/api"
 ).replace(/\/api\/?$/, "");
 
+function getSongKey(song, fallbackIdx = 0) {
+  return (
+    song?.id ?? song?.audio_url ?? song?.arquivo_mp3 ?? `idx-${fallbackIdx}`
+  );
+}
+
 export function PlayerProvider({ children }) {
   const [currentSong, setCurrentSong] = useState(null);
   const [queue, setQueue] = useState([]);
@@ -24,25 +30,36 @@ export function PlayerProvider({ children }) {
     audioRef.current.volume = volume;
   }, [volume]);
 
-  const playSong = async (song, songList = []) => {
+  const playSong = async (
+    song,
+    songList = [],
+    { forceRestart = false } = {},
+  ) => {
     const rawUrl = song?.audio_url || song?.arquivo_mp3 || "";
 
     if (!rawUrl) {
-      toast.error("Esta faixa não possui arquivo de áudio disponível.");
+      toast.error("Esta musica não possui áudio disponível.");
       return;
     }
 
-    if (songList.length > 0) {
+    if (Array.isArray(songList) && songList.length > 0) {
       setQueue(songList);
     }
 
-    if (currentSong?.id === song.id) {
+    const sameSong =
+      currentSong &&
+      (currentSong.id != null && song.id != null
+        ? currentSong.id === song.id
+        : currentSong === song);
+
+    if (sameSong && !forceRestart) {
       togglePlayPause();
       return;
     }
 
     setCurrentSong(song);
-    setIsPlaying(true);
+    setCurrentTime(0);
+    setDuration(0);
 
     let finalUrl = rawUrl;
 
@@ -69,7 +86,7 @@ export function PlayerProvider({ children }) {
         .then(() => setIsPlaying(true))
         .catch(() => {
           setIsPlaying(false);
-          toast.error("Não foi possível reproduzir o áudio.");
+          toast.error("Não foi possível reproduzir a proxima musica");
         });
     }
   };
@@ -88,19 +105,26 @@ export function PlayerProvider({ children }) {
     }
   };
 
-  const playNext = () => {
-    if (!currentSong || queue.length === 0) return;
-    const idx = queue.findIndex((item) => item.id === currentSong.id);
-    const nextIdx = (idx + 1) % queue.length;
-    playSong(queue[nextIdx], queue);
+  const stepQueue = (delta) => {
+    if (!currentSong || queue.length <= 1) return;
+
+    const currentKey = getSongKey(currentSong);
+    const idx = queue.findIndex(
+      (item, i) => getSongKey(item, i) === currentKey,
+    );
+    const safeIdx = idx === -1 ? 0 : idx;
+    const nextIdx = (safeIdx + delta + queue.length) % queue.length;
+    const nextSong = queue[nextIdx];
+
+    if (!nextSong) return;
+
+    const isSameReference = nextSong === currentSong;
+    playSong(nextSong, queue, { forceRestart: isSameReference });
   };
 
-  const playPrev = () => {
-    if (!currentSong || queue.length === 0) return;
-    const idx = queue.findIndex((item) => item.id === currentSong.id);
-    const prevIdx = (idx - 1 + queue.length) % queue.length;
-    playSong(queue[prevIdx], queue);
-  };
+  const playNext = () => stepQueue(1);
+
+  const playPrev = () => stepQueue(-1);
 
   const seekTo = (time) => {
     if (!audioRef.current) return;
@@ -112,6 +136,7 @@ export function PlayerProvider({ children }) {
     <PlayerContext.Provider
       value={{
         currentSong,
+        queue,
         isPlaying,
         currentTime,
         duration,
