@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { ChevronDown, Play, Pause, SkipBack, SkipForward } from "lucide-react";
 import { usePlayer } from "../contexts/PlayerContext";
-import fundoFullscreen from "../assets/telafundo-fullscreen.jfif";
+import fundoFullscreen from "../assets/telafundo2.jfif";
 
 const FALLBACK_COVER = "https://picsum.photos/seed/theufy-cover/600/600";
 
@@ -52,10 +52,10 @@ export default function FullscreenPlayer() {
         alt=""
         aria-hidden="true"
         className={`pointer-events-none fixed inset-0 h-full w-full object-cover z-0 transition-transform duration-1000 ease-in-out ${
-          isPlaying ? "scale-110 opacity-85" : "scale-100 opacity-65"
+          isPlaying ? "scale-110 opacity-90" : "scale-100 opacity-65"
         }`}
       />
-      <div className="pointer-events-none fixed inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/75 z-0" />
+      <div className="pointer-events-none fixed inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/75 z-0" />
 
       <div className="relative z-10 flex items-center justify-between">
         <span className="text-xs uppercase tracking-widest text-spotify-subtext">
