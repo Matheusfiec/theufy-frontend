@@ -116,6 +116,14 @@ export function PlayerProvider({ children }) {
     const nextIdx = (safeIdx + delta + queue.length) % queue.length;
     const nextSong = queue[nextIdx];
 
+    console.log("stepQueue:", {
+      len: queue.length,
+      safeIdx,
+      nextIdx,
+      currentSong: currentSong?.nome,
+      nextSong: nextSong?.nome,
+    });
+
     if (!nextSong) return;
 
     const isSameReference = nextSong === currentSong;
